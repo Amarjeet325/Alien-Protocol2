@@ -37,8 +37,15 @@ jobs:
       - name: Add wasm32v1-none target
         run: rustup target add wasm32v1-none
 
-      - name: Build collateral-vault WASM for upgrade tests
-        run: cargo build --locked -p collateral-vault --target wasm32v1-none --release
+      - name: Build contract WASM fixtures for tests
+        run: |
+          cargo build --locked \
+            -p collateral-vault \
+            -p lending-pool \
+            -p liquidation-engine \
+            -p oracle-adapter \
+            --target wasm32v1-none \
+            --release
 
       - name: Check formatting
         run: cargo fmt --all --check
@@ -116,8 +123,15 @@ jobs:
       - name: Add wasm32v1-none target
         run: rustup target add wasm32v1-none
 
-      - name: Build collateral-vault WASM for upgrade tests
-        run: cargo build --locked -p collateral-vault --target wasm32v1-none --release
+      - name: Build contract WASM fixtures for tests
+        run: |
+          cargo build --locked \
+            -p collateral-vault \
+            -p lending-pool \
+            -p liquidation-engine \
+            -p oracle-adapter \
+            --target wasm32v1-none \
+            --release
 
       - name: Verify pinned Rust toolchain
         run: |

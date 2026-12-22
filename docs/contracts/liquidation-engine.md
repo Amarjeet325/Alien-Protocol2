@@ -2,6 +2,7 @@
 
 > **Contract crate:** `contracts/liquidation-engine` (`LiquidationContract`)
 > **Shared constants & types:** `contracts/shared`
+> **Operator & Integration Guide:** See [docs/liquidations.md](../liquidations.md) for configuration, issuer/liquidator eligibility, collateral resale vs. pool USDC settlement, and verified local WASM fixture examples (`contracts/liquidation-engine/src/tests/test_wasm.rs`).
 > **Scope:** Authoritative ABI reference for the currently deployed `LiquidationContract` entry points, the Liquidation Sale Interface specification (`quote_sale`, `open_sale`, `fill_sale`, `get_sale`, `get_user_sale`), backward-compatibility guarantees for `liquidate`, and defaults for existing deployments.
 
 ---

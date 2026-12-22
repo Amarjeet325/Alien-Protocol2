@@ -132,11 +132,11 @@ Smart-contract changes can affect user funds and persistent on-chain state. Revi
 
 ## Build and verify
 
-Format and lint the workspace:
+Format and lint the workspace (build all required contract WASM fixtures first so WASM-backed tests compile):
 
 ```bash
 cargo fmt --all --check
-cargo build -p collateral-vault --target wasm32v1-none --release
+cargo build --locked -p collateral-vault -p lending-pool -p liquidation-engine -p oracle-adapter --target wasm32v1-none --release
 cargo clippy --workspace --all-targets --all-features -- -D warnings
 cargo check --workspace
 ```

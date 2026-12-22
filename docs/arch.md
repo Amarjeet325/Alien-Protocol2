@@ -775,7 +775,7 @@ Oracle infrastructure is the most important risk component.
 
 # 10. Liquidation Engine
 
-The liquidation system protects protocol solvency.
+The liquidation system protects protocol solvency. For reproducible operator configuration, quote discovery, collateral resale vs. pool USDC settlement, and tested local WASM examples, see the [Liquidations Integration & Operator Guide](./liquidations.md) and the [Liquidation Engine Contract Specification](./contracts/liquidation-engine.md).
 
 ---
 

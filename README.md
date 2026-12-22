@@ -131,12 +131,12 @@ rustup target add wasm32v1-none
 stellar --version
 ```
 
-### 3. Build the test fixture
+### 3. Build the test fixtures
 
-The collateral-vault upgrade tests load their release WASM at compile time, so build that artifact before running native tests:
+The collateral-vault upgrade tests and liquidation-engine WASM tests load release WASM artifacts at compile time, so build them before running native tests:
 
 ```bash
-cargo build -p collateral-vault --target wasm32v1-none --release
+cargo build --locked -p collateral-vault -p lending-pool -p liquidation-engine -p oracle-adapter --target wasm32v1-none --release
 ```
 
 ### 4. Run the test suite
@@ -159,7 +159,7 @@ Run the full local verification suite before opening a pull request:
 
 ```bash
 cargo fmt --all --check
-cargo build -p collateral-vault --target wasm32v1-none --release
+cargo build --locked -p collateral-vault -p lending-pool -p liquidation-engine -p oracle-adapter --target wasm32v1-none --release
 cargo clippy --workspace --all-targets --all-features -- -D warnings
 cargo check --workspace
 cargo test --workspace --all-features
@@ -181,8 +181,11 @@ Alien-Protocol/
 │   ├── oracle-adapter/       # Price feeds and RedStone integration
 │   └── shared/               # Shared protocol primitives
 ├── docs/
-│   ├── arch.md               # Architecture documentation
-│   └── TODO.md               # Open contract and project work
+│   ├── arch.md                         # Architecture documentation
+│   ├── liquidations.md                 # Liquidation integration & operator guide
+│   ├── contracts/
+│   │   └── liquidation-engine.md       # Liquidation Engine ABI & sale spec
+│   └── TODO.md                         # Open contract and project work
 ├── LICENSE
 ├── Cargo.toml                # Rust workspace configuration
 └── README.md
