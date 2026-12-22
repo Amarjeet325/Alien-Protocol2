@@ -5,7 +5,7 @@
 
 ---
 
-# Table of Contents
+# Table ofContents
 
 1. Vision
 2. Problem Statement
